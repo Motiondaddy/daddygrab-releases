@@ -26,7 +26,8 @@
   }
 
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); }
+  html { background: var(--bg); }
+  body { margin: 0; padding: 0; background: transparent; }
 
   body {
     position: relative;
@@ -58,15 +59,15 @@
 
   body::before {
     background:
-      radial-gradient(40vmax 40vmax at 24% 16%, rgba(150, 165, 175, 0.16), transparent 62%),
-      radial-gradient(34vmax 34vmax at 80% 74%, rgba(110, 140, 150, 0.14), transparent 64%),
-      radial-gradient(28vmax 28vmax at 62% 30%, rgba(90, 110, 130, 0.10), transparent 66%);
+      radial-gradient(40vmax 40vmax at 24% 16%, rgba(155, 175, 190, 0.22), transparent 62%),
+      radial-gradient(34vmax 34vmax at 80% 74%, rgba(115, 150, 165, 0.20), transparent 64%),
+      radial-gradient(28vmax 28vmax at 62% 30%, rgba(95, 120, 145, 0.14), transparent 66%);
     animation: drift 38s ease-in-out infinite alternate;
   }
 
   /* Сетка из точек - отсылка к знаку, набранному квадратами. */
   body::after {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
     background-size: 22px 22px;
     animation: crawl 60s linear infinite;
     opacity: 0.9;
@@ -85,7 +86,7 @@
     body::before, body::after { animation: none; }
   }
 
-  main { width: 100%; max-width: 620px; }
+  main { width: 100%; max-width: 620px; position: relative; z-index: 1; }
 
   header { text-align: center; margin-bottom: var(--section); }
   h1 {
